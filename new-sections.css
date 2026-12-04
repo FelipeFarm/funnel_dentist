@@ -1,0 +1,112 @@
+/* New sections: "9 steps in 4 stages" (#install) and the "6 ways" calculator (#math).
+   Self-contained: colors come from the section's own text color, so the same file
+   works on the light page (index.html) and the dark page (dark.html). */
+.ns{--ns-green:#158061;--ns-green-dk:#00583d;--ns-gold:#eec04d;--ns-r:18px;--ns-rs:10px;
+  --ns-line:color-mix(in srgb,currentColor 14%,transparent);
+  --ns-soft:color-mix(in srgb,currentColor 5%,transparent);
+  --ns-muted:color-mix(in srgb,currentColor 65%,transparent)}
+.ns *{box-sizing:border-box}
+
+/* Stage bar */
+.ns-bar{position:relative;display:flex;justify-content:space-between;margin:2rem 0 1rem;border-top:2px solid var(--ns-line);font-size:.8rem;font-weight:600;color:var(--ns-muted)}
+.ns-bar span{position:relative;padding-top:.8rem}
+.ns-bar span::before{content:"";position:absolute;top:-.5rem;left:0;width:.8rem;height:.8rem;border-radius:50%;background:var(--ns-gold);border:2px solid var(--ns-green)}
+.ns-bar span:nth-child(2){position:absolute;left:50%}
+.ns-bar span:last-child::before{left:auto;right:0}
+
+/* Stages */
+.ns-stages{display:grid;grid-template-columns:1fr 1.1fr 1fr 1.1fr;gap:1rem}
+.ns-stage{border:1px solid var(--ns-line);border-radius:var(--ns-r);overflow:hidden;display:flex;flex-direction:column;background:var(--ns-soft)}
+.ns-stage__head{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;border-bottom:1px solid var(--ns-line)}
+.ns-stage__head h3{margin:0;font-size:1.2rem}
+.ns-stage__head span{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ns-green)}
+.ns-stage--launch{border-color:color-mix(in srgb,var(--ns-gold) 60%,transparent)}
+.ns-stage--launch .ns-stage__head{background:var(--ns-green-dk);color:#fff}
+.ns-stage--launch .ns-stage__head span{color:var(--ns-gold)}
+.ns-step{display:flex;gap:.8rem;padding:1rem 1.2rem 0}
+.ns-step i{font-style:normal;font-size:.72rem;font-weight:800;color:#292929;background:var(--ns-gold);border-radius:6px;height:1.5rem;min-width:1.9rem;display:grid;place-items:center;flex:none}
+.ns-step b{display:block;font-size:.98rem;margin-bottom:.15rem}
+.ns-step p{margin:0;color:var(--ns-muted);font-size:.86rem;line-height:1.45}
+.ns-gate{margin:1rem 1.2rem 0;border:1px dashed var(--ns-green);border-radius:var(--ns-rs);padding:.8rem;background:color-mix(in srgb,var(--ns-green) 8%,transparent)}
+.ns-gate b{display:block;font-size:.92rem}
+.ns-gate p{margin:.2rem 0 0;color:var(--ns-muted);font-size:.84rem}
+.ns-stage .live{padding:1rem 1.2rem 1.2rem;margin:0}
+.ns-review{margin:1rem 1.2rem 1.2rem;background:var(--ns-green-dk);color:#fff;border-radius:var(--ns-rs);padding:1rem}
+.ns-review__tag{margin:0;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--ns-gold)}
+.ns-review__lead{font-weight:700;font-size:.95rem;margin:.3rem 0 .7rem;line-height:1.35}
+.ns-review__row{display:flex;gap:.7rem;border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:.5rem .7rem;margin-top:.45rem;font-size:.83rem}
+.ns-review__row b{color:var(--ns-gold);min-width:2.6rem}
+.ns-review__row span{color:#d6e2da}
+
+/* Partnership */
+.ns-partner{display:grid;grid-template-columns:1fr 1.3fr 1.3fr;gap:1.5rem;margin-top:1.2rem;border:1px solid var(--ns-line);border-radius:var(--ns-r);padding:1.5rem;background:var(--ns-soft)}
+.ns-partner__intro{background:var(--ns-soft);border-radius:var(--ns-rs);padding:1rem}
+.ns-partner__intro h3{font-size:1.15rem;margin:0 0 .3rem}
+.ns-partner__intro p{margin:0;color:var(--ns-muted);font-size:.88rem}
+.ns-partner__tag{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--ns-green);margin:0 0 .6rem}
+
+/* 6 ways calculator */
+.ns-calc{border:1px solid var(--ns-line);border-radius:var(--ns-r);padding:1rem 1.2rem 1.4rem;margin-top:1.5rem;background:var(--ns-soft)}
+.ns-row{display:grid;grid-template-columns:5.5rem 1.6fr 1fr 1fr 1fr;gap:.8rem;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--ns-line)}
+.ns-head{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ns-muted);border-bottom-width:2px}
+.ns-head span:nth-child(n+3){text-align:right}
+.ns-tag{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ns-muted)}
+.ns-label{font-weight:600}
+.ns-label small{display:block;font-weight:400;font-size:.8rem;color:var(--ns-muted)}
+.ns-calc input{width:100%;text-align:right;background:#d9dcd8;color:#111;border:1px solid #c5c9c4;border-radius:8px;font:inherit;font-weight:600;padding:.6rem .8rem}
+.ns-calc input:focus{outline:2px solid var(--ns-green);background:#eceeea}
+.ns-calc input[data-inc]{background:#cfd3ce}
+.ns-row output{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;padding:.6rem .8rem}
+.ns-new{color:var(--ns-green)}
+.ns-out{background:color-mix(in srgb,var(--ns-green) 10%,transparent);border-radius:8px;border-bottom-color:transparent;margin:.2rem 0;padding-inline:.4rem}
+.ns-out .ns-tag{color:var(--ns-green)}
+.ns-totals{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.2rem}
+.ns-totals div{background:var(--ns-soft);border:1px solid var(--ns-line);border-radius:var(--ns-rs);padding:1rem 1.2rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .8rem}
+.ns-totals span{width:100%;font-size:.8rem;color:var(--ns-muted)}
+.ns-totals strong{font-size:1.8rem;font-weight:800;color:var(--ns-green)}
+.ns-totals em{font-style:normal;font-weight:700;color:var(--ns-green)}
+/* brighter green on the dark page */
+.ns--dark{--ns-green:#46c08f}
+
+@media (max-width:1020px){.ns-stages{grid-template-columns:1fr 1fr}.ns-partner{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .ns-row{grid-template-columns:repeat(3,1fr);gap:.35rem .5rem;padding:.75rem 0}
+  .ns-head span:nth-child(-n+2){display:none}
+  .ns-head span{text-align:right;font-size:.66rem}
+  .ns-tag,.ns-label{grid-column:1/-1}
+  .ns-calc input{padding:.55rem .6rem}
+  .ns-row output{padding:.55rem .3rem;font-size:.92rem}
+}
+@media (max-width:640px){.ns-stages,.ns-totals{grid-template-columns:1fr}.ns-bar{display:none}}
+
+/* Dental client logos (trust strip under the hero) */
+.ns-logos{padding:0 0 3.5rem}
+.ns-logos__title{text-align:center;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--ns-muted);margin:0 0 1.2rem}
+.ns-logos__row{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;list-style:none;margin:0;padding:0}
+.ns-logos__row li{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:14px;height:104px;display:grid;place-items:center;padding:1rem 1.4rem;box-shadow:0 10px 30px -22px rgba(0,0,0,.35)}
+.ns-logos__row img{max-width:100%;max-height:64px;width:auto;height:auto;object-fit:contain}
+.ns-logos__row img.is-wide{max-height:40px}
+@media (max-width:1020px){.ns-logos__row{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.ns-logos__row{grid-template-columns:1fr 1fr}.ns-logos__row li{height:88px}.ns-logos__row li:last-child:nth-child(odd){grid-column:1/-1}}
+
+/* Menu: transparent over the hero video, solid bar after scrolling (as on theideafarm.net) */
+.nav.ns-nav{position:fixed!important;top:0;left:0;right:0;z-index:50;background:transparent!important;border-bottom:1px solid transparent;box-shadow:none;transition:background .3s,box-shadow .3s,border-color .3s}
+.nav.ns-nav.ns-scrolled,.nav.ns-nav.ns-open{background:rgba(255,255,255,.95)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom-color:rgba(0,0,0,.06);box-shadow:0 10px 30px -20px rgba(16,36,26,.35)}
+.nav.ns-nav.ns-nav--dark.ns-scrolled,.nav.ns-nav.ns-nav--dark.ns-open{background:rgba(14,31,23,.94)!important;border-bottom-color:rgba(255,255,255,.08)}
+.nav.ns-nav:not(.ns-scrolled):not(.ns-open) .nav__links a{color:rgba(242,245,241,.9)!important;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.nav.ns-nav:not(.ns-scrolled):not(.ns-open) .nav__links a:hover{color:#fff!important}
+.nav.ns-nav:not(.ns-scrolled):not(.ns-open) .logo img{filter:brightness(0) invert(1)}
+.nav.ns-nav:not(.ns-scrolled):not(.ns-open) .nav__toggle span{background:#fff!important}
+.nav.ns-nav:not(.ns-scrolled):not(.ns-open) .logo__tag{background:rgba(255,255,255,.14)!important;color:#eec04d!important}
+.nav.ns-nav .btn--sm{border-radius:999px}
+/* light page, scrolled: dark links and the green logo on the white bar */
+.nav.ns-nav:not(.ns-nav--dark).ns-scrolled .nav__links a,.nav.ns-nav:not(.ns-nav--dark).ns-open .nav__links a{color:#3d4640!important;text-shadow:none!important}
+.nav.ns-nav:not(.ns-nav--dark).ns-scrolled .nav__links a:hover,.nav.ns-nav:not(.ns-nav--dark).ns-open .nav__links a:hover{color:#00583d!important}
+.nav.ns-nav:not(.ns-nav--dark).ns-scrolled .logo img,.nav.ns-nav:not(.ns-nav--dark).ns-open .logo img{filter:none!important}
+.nav.ns-nav:not(.ns-nav--dark).ns-scrolled .nav__toggle span,.nav.ns-nav:not(.ns-nav--dark).ns-open .nav__toggle span{background:#141a16!important}
+.nav.ns-nav:not(.ns-nav--dark).ns-scrolled .logo__tag,.nav.ns-nav:not(.ns-nav--dark).ns-open .logo__tag{background:#eef2ec!important;color:#00583d!important}
+/* dark page keeps white links and logo when scrolled too */
+.nav.ns-nav--dark .nav__links a{color:rgba(242,245,241,.9)!important}
+.nav.ns-nav--dark .logo img{filter:brightness(0) invert(1)}
+.nav.ns-nav--dark .nav__toggle span{background:#fff!important}
+.nav.ns-nav--dark .logo__tag{background:rgba(255,255,255,.14)!important;color:#eec04d!important}

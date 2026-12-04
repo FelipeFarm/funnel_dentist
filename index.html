@@ -20,6 +20,7 @@
   <!-- Light theme (theideafarm.net look) -->
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="light.css">
+  <link rel="stylesheet" href="new-sections.css">
 
   <!-- TRACKING: paste Meta Pixel / GTM / GA4 here. Install and test BEFORE any ad spend. -->
 
@@ -30,7 +31,7 @@
 <body>
 
 <!-- ============ NAV ============ -->
-<header class="nav" id="top">
+<header class="nav ns-nav" id="top">
   <div class="wrap nav__inner">
     <a href="#top" class="logo" aria-label="The Idea Farm, Dental">
       <img src="assets/logo.png" alt="The Idea Farm" width="140" height="59">
@@ -273,55 +274,52 @@
   </div>
 </section>
 
-<!-- ============ TIMELINE ============ -->
-<section class="section" id="install">
+<!-- ============ HOW WE BUILD IT (9 steps in 4 stages, from the Growth System PDF) ============ -->
+<section class="section ns" id="install">
   <div class="wrap">
-    <p class="eyebrow">How it runs</p>
-    <h2>Launch in week 3. <em>Real numbers</em> by day 90.</h2>
-    <p class="sub">Nothing spends until tracking passes. Then one channel goes live, and day 90 is the formal review, when there's enough data to make real decisions.</p>
+    <p class="eyebrow">How we build it</p>
+    <h2>9 steps in <em>4 stages</em>.</h2>
+    <p class="sub">Tracking first, then spend. Nothing goes live untested.</p>
 
-    <div class="timeline">
-      <div class="phase">
-        <div class="phase__top"><span class="phase__days">Weeks 1 – 2</span><span class="pill">Done with you</span></div>
-        <h3>Tracking &amp; build</h3>
-        <p>We install and test every conversion, connect your CRM and build the campaigns.</p>
-        <ul class="checks">
-          <li>Access to ad accounts, website and CRM</li>
-          <li>Call tracking on your landing page</li>
-          <li>Real test conversion before launch</li>
-          <li>Campaign build, ad copy, negative keywords</li>
-        </ul>
+    <div class="ns-bar" aria-hidden="true"><span>Pre-launch · 14 days</span><span>Week 1</span><span>Day 90 review</span></div>
+
+    <div class="ns-stages">
+      <div class="ns-stage">
+        <div class="ns-stage__head"><h3>Plan</h3><span>Steps 1–3</span></div>
+        <div class="ns-step"><i>01</i><div><b>Onboarding &amp; access</b><p>We connect your website, domain, ad accounts and CRM.</p></div></div>
+        <div class="ns-step"><i>02</i><div><b>Goals &amp; KPIs</b><p>From your revenue and profit, we set a target cost per lead and per new patient.</p></div></div>
+        <div class="ns-step"><i>03</i><div><b>Your offer</b><p>Who your ideal patient is, why they pick you, and one clear call to action.</p></div></div>
       </div>
-      <div class="phase phase--hl">
-        <div class="phase__top"><span class="phase__days">Week 3</span><span class="pill pill--alt">Launch</span></div>
-        <h3>One channel goes live</h3>
-        <p>We optimize on booked patients, not clicks. Leads and spend show on your dashboard from launch week.</p>
-        <ul class="checks">
-          <li>Weekly optimization</li>
-          <li>Live dashboard: spend, leads, cost per lead</li>
-          <li>Booked appointments tracked</li>
-        </ul>
+      <div class="ns-stage">
+        <div class="ns-stage__head"><h3>Build</h3><span>Steps 4–7</span></div>
+        <div class="ns-step"><i>04</i><div><b>Funnels &amp; lead forms</b><p>Landing pages for calls and bookings, plus Meta forms for callback requests.</p></div></div>
+        <div class="ns-step"><i>05</i><div><b>CRM &amp; automation</b><p>Your patient pipeline, instant text and email, team alerts and reminders.</p></div></div>
+        <div class="ns-step"><i>06</i><div><b>Tracking &amp; attribution</b><p>Call tracking, pixels and tags, so every lead shows where it came from.</p></div></div>
+        <div class="ns-step"><i>07</i><div><b>Quality check</b><p>We test every form, call, booking and alert end to end.</p></div></div>
+      </div>
+      <div class="ns-stage ns-stage--launch">
+        <div class="ns-stage__head"><h3>Launch</h3><span>Step 8</span></div>
+        <div class="ns-gate"><b>🔒 No spend until tracking passes</b><p>We run a real test conversion before any budget goes live.</p></div>
+        <div class="ns-step"><i>08</i><div><b>Launch &amp; validate</b><p>One channel goes live. We test audiences, creative and messages, and optimize for booked patients, not clicks.</p></div></div>
         <p class="live"><span class="dot"></span> Live: phones ringing, calls tracked</p>
       </div>
-      <div class="phase">
-        <div class="phase__top"><span class="phase__days">Day 90</span><span class="pill pill--ghost">Review</span></div>
-        <h3>Review, and your exit</h3>
-        <p>We show you cost per lead, cost per booked appointment, and what your team did with every lead.</p>
-        <ul class="checks">
-          <li>The day 90 review with Jose</li>
-          <li>If the numbers aren't there, you can walk and owe nothing further</li>
-        </ul>
+      <div class="ns-stage">
+        <div class="ns-stage__head"><h3>Grow</h3><span>Step 9</span></div>
+        <div class="ns-step"><i>09</i><div><b>Optimize &amp; scale</b><p>We review results against your KPIs and add budget only when the numbers support it.</p></div></div>
+        <div class="ns-review">
+          <p class="ns-review__tag">The day 90 review</p>
+          <p class="ns-review__lead">Cost per lead, cost per booked appointment, and what happened to every lead.</p>
+          <div class="ns-review__row"><b>Scale</b><span>Working? More budget or a second channel.</span></div>
+          <div class="ns-review__row"><b>Fix</b><span>Leads but no bookings? We fix the follow-up.</span></div>
+          <div class="ns-review__row"><b>Walk</b><span>Numbers not there? Leave, owe nothing more.</span></div>
+        </div>
       </div>
-      <div class="phase">
-        <div class="phase__top"><span class="phase__days">Day 91 +</span><span class="pill pill--ghost">Grow</span></div>
-        <h3>Scale or fix</h3>
-        <p>If ads are working, we scale. If calls come in and don't book, the ads did their job: they showed you where the gap is.</p>
-        <ul class="checks">
-          <li>Add a second channel at a known cost</li>
-          <li>Speed to lead and SDRs</li>
-          <li>SEO, reviews and AI search</li>
-        </ul>
-      </div>
+    </div>
+
+    <div class="ns-partner">
+      <div class="ns-partner__intro"><h3>It's a partnership.</h3><p>We set KPIs for both sides, because ads only pay off when leads get answered.</p></div>
+      <div><p class="ns-partner__tag">We bring</p><ul class="checks"><li>Ads, landing pages and lead forms</li><li>CRM automations and tested tracking</li><li>A live dashboard and the day 90 review</li></ul></div>
+      <div><p class="ns-partner__tag">You bring</p><ul class="checks"><li>Access to your accounts in week 1</li><li>Someone who calls new leads within 5 minutes</li><li>A 20-minute check-in when we ask</li></ul></div>
     </div>
   </div>
 </section>
@@ -372,6 +370,20 @@
   </div>
 </section>
 
+<!-- ============ DENTAL CLIENT LOGOS ============ -->
+<section class="ns ns-logos" aria-label="Dental practices we've worked with">
+  <div class="wrap">
+    <p class="ns-logos__title">Dental practices we've worked with</p>
+    <ul class="ns-logos__row">
+      <li><img src="assets/clients/george.png" alt="George Family &amp; Cosmetic Dentistry" width="437" height="160" loading="lazy"></li>
+      <li><img class="is-wide" src="assets/clients/sartini.png" alt="Sartini Dentistry" width="480" height="73" loading="lazy"></li>
+      <li><img src="assets/clients/boyd.png" alt="Boyd Family Dentistry" width="177" height="160" loading="lazy"></li>
+      <li><img src="assets/clients/taylor.png" alt="Taylor Aesthetic and Sedation Dentistry" width="248" height="160" loading="lazy"></li>
+      <li><img src="assets/clients/dente.png" alt="Dente Complete Dentistry" width="226" height="107" loading="lazy"></li>
+    </ul>
+  </div>
+</section>
+
 <!-- ============ DIFFERENTIATORS ============ -->
 <section class="section section--alt">
   <div class="wrap">
@@ -389,27 +401,91 @@
   </div>
 </section>
 
-<!-- ============ THE MATH (calculator) ============ -->
-<section class="section" id="math">
-  <div class="wrap calc-wrap">
-    <div>
-      <p class="eyebrow">The math</p>
-      <h2>Do you have a <em>lead</em> problem or a <em>front desk</em> problem?</h2>
-      <p class="sub">Here's how we figure it out on the call. If your phone rings a few times a week, that's a lead problem, and ads fix that. If you're getting 60 new-patient calls and booking 5, that's a follow-up problem. More ads won't fix it.</p>
-    </div>
-    <form class="calc" id="calc" onsubmit="return false">
-      <p class="calc__title">Put in your own numbers</p>
-      <label>Monthly cost to run the practice <input type="number" id="cCost" value="80000" min="0" step="1000"></label>
-      <label>Average value of a new patient <input type="number" id="cValue" value="1500" min="1" step="50"></label>
-      <label>New-patient calls &amp; leads a month <input type="number" id="cLeads" value="40" min="0"></label>
-      <label>New patients a month <input type="number" id="cWon" value="12" min="0"></label>
-      <div class="calc__out">
-        <div><strong id="cNeed">54</strong><span>new patients needed to cover costs</span></div>
-        <div><strong id="cRate">30%</strong><span>of leads become patients</span></div>
+<!-- ============ THE MATH ("6 ways" calculator, from the Growth sheet) ============ -->
+<section class="section ns" id="math">
+  <div class="wrap">
+    <p class="eyebrow">The math</p>
+    <h2>Six numbers run your practice. <em>Move one</em>, see what changes.</h2>
+    <p class="sub">This is the sheet we use on the call. Change only the grey cells: put in where you are today, then raise any lever in the "Increase by %" column to see what it does to revenue and profit.</p>
+
+    <div class="ns-calc" id="sixways">
+      <div class="ns-row ns-head"><span></span><span>Steps</span><span>Current view</span><span>Increase by %</span><span>New #</span></div>
+      <div class="ns-row" data-key="prospects">
+        <span class="ns-tag">Input</span>
+        <span class="ns-label">Prospects<small>People who need to see you</small></span>
+        <input type="number" data-cur value="30000" min="0" step="100" aria-label="Prospects">
+        <input type="number" data-inc value="100" step="1" aria-label="Increase Prospects by %">
+        <output class="ns-new"></output>
       </div>
-      <p class="calc__verdict" id="cVerdict"></p>
-      <p class="micro">Example numbers, not a client result.</p>
-    </form>
+      <div class="ns-row" data-key="conv1">
+        <span class="ns-tag">Input</span>
+        <span class="ns-label">Conversion<small>% of browsers who become leads</small></span>
+        <input type="number" data-cur value="5" min="0" step="0.1" max="100" aria-label="Conversion">
+        <input type="number" data-inc value="0" step="1" aria-label="Increase Conversion by %">
+        <output class="ns-new"></output>
+      </div>
+      <div class="ns-row ns-out" data-key="leads">
+        <span class="ns-tag">Output</span>
+        <span class="ns-label">Leads<small>Leads you need to generate</small></span>
+        <output class="ns-cur"></output><span></span>
+        <output class="ns-new"></output>
+      </div>
+      <div class="ns-row" data-key="conv2">
+        <span class="ns-tag">Input</span>
+        <span class="ns-label">Conversion<small>% of leads who become patients</small></span>
+        <input type="number" data-cur value="25" min="0" step="0.5" max="100" aria-label="Conversion">
+        <input type="number" data-inc value="0" step="1" aria-label="Increase Conversion by %">
+        <output class="ns-new"></output>
+      </div>
+      <div class="ns-row ns-out" data-key="customers">
+        <span class="ns-tag">Output</span>
+        <span class="ns-label">Customers<small>New patients you need</small></span>
+        <output class="ns-cur"></output><span></span>
+        <output class="ns-new"></output>
+      </div>
+      <div class="ns-row" data-key="sales">
+        <span class="ns-tag">Input</span>
+        <span class="ns-label">Average number of sales<small>Times you sell to each patient</small></span>
+        <input type="number" data-cur value="1" min="0" step="0.1" aria-label="Average number of sales">
+        <input type="number" data-inc value="0" step="1" aria-label="Increase Average number of sales by %">
+        <output class="ns-new"></output>
+      </div>
+      <div class="ns-row" data-key="ticket">
+        <span class="ns-tag">Input</span>
+        <span class="ns-label">Average dollar sale<small>What you charge on average</small></span>
+        <input type="number" data-cur value="500" min="0" step="10" aria-label="Average dollar sale">
+        <input type="number" data-inc value="0" step="1" aria-label="Increase Average dollar sale by %">
+        <output class="ns-new"></output>
+      </div>
+      <div class="ns-row ns-out" data-key="revenue">
+        <span class="ns-tag">Output</span>
+        <span class="ns-label">Revenue<small>What the practice needs to earn</small></span>
+        <output class="ns-cur"></output><span></span>
+        <output class="ns-new"></output>
+      </div>
+      <div class="ns-row" data-key="margin">
+        <span class="ns-tag">Input</span>
+        <span class="ns-label">Margin<small>The margin you want to run at</small></span>
+        <input type="number" data-cur value="45" min="0" step="0.5" max="100" aria-label="Margin">
+        <input type="number" data-inc value="0" step="1" aria-label="Increase Margin by %">
+        <output class="ns-new"></output>
+      </div>
+      <div class="ns-row ns-out" data-key="profit">
+        <span class="ns-tag">Output</span>
+        <span class="ns-label">Profit<small>The number you want before tax</small></span>
+        <output class="ns-cur"></output><span></span>
+        <output class="ns-new"></output>
+      </div>
+      <div class="ns-totals">
+        <div><span>Revenue increase</span><strong id="nsRevUp"></strong><em id="nsRevUpPct"></em></div>
+        <div><span>Profit increase</span><strong id="nsProfUp"></strong><em id="nsProfUpPct"></em></div>
+      </div>
+    </div>
+    <p class="micro">Example numbers from our planning sheet, not a client result. Bring yours to the 20-minute call and we'll fill it in together.</p>
+
+    <!-- Old calculator fields, kept hidden so script.js doesn't break if it still looks for them.
+         Safe to delete together with the old calculator code in script.js. -->
+    <form class="calc" id="calc" hidden onsubmit="return false"><input type="number" id="cCost" value="80000"><input type="number" id="cValue" value="1500"><input type="number" id="cLeads" value="40"><input type="number" id="cWon" value="12"><strong id="cNeed"></strong><strong id="cRate"></strong><p id="cVerdict"></p></form>
   </div>
 </section>
 
@@ -571,5 +647,6 @@
 </div>
 
 <script src="script.js"></script>
+<script src="new-sections.js"></script>
 </body>
 </html>
