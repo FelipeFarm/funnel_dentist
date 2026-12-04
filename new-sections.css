@@ -110,3 +110,16 @@
 .nav.ns-nav--dark .logo img{filter:brightness(0) invert(1)}
 .nav.ns-nav--dark .nav__toggle span{background:#fff!important}
 .nav.ns-nav--dark .logo__tag{background:rgba(255,255,255,.14)!important;color:#eec04d!important}
+
+/* Hero video (replaces the hero photo), framed like theideafarm.net/ads */
+.ns-hv{position:relative;background:#fff;padding:6px;border-radius:20px;box-shadow:0 30px 60px -26px rgba(0,0,0,.55),0 2px 6px rgba(15,26,19,.08);line-height:0}
+.ns-hv video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:15px;background:#0f1a13}
+.ns-hv__play{position:absolute;left:50%;top:50%;width:80px;height:80px;margin:-40px 0 0 -40px;border:0;border-radius:50%;background:rgba(255,255,255,.95);color:#00583d;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .2s}
+.ns-hv__play:hover{transform:scale(1.06)}
+.ns-hv__play svg{margin-left:4px}
+.ns-hv.is-playing .ns-hv__play{display:none}
+@media (max-width:640px){.ns-hv__play{width:64px;height:64px;margin:-32px 0 0 -32px}}
+.hero__media .ns-hv ~ .proof-card{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;top:auto!important;width:auto!important;max-width:none!important;margin:1rem 0 0!important;display:grid;grid-template-columns:auto 1fr;column-gap:1.2rem;align-items:center}
+.hero__media .ns-hv ~ .proof-card .proof-card__tag{grid-column:1/-1}
+.hero__media .ns-hv ~ .proof-card .proof-card__nums{margin:0}
+@media (max-width:640px){.hero__media .ns-hv ~ .proof-card{grid-template-columns:1fr}}

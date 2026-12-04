@@ -54,3 +54,16 @@
     links.addEventListener("click", function (e) { if (e.target.closest("a")) nav.classList.remove("ns-open"); });
   }
 })();
+
+/* Hero video: play with sound on click, then show the normal video controls */
+(function () {
+  document.querySelectorAll(".ns-hv").forEach(function (box) {
+    var v = box.querySelector("video"), btn = box.querySelector(".ns-hv__play");
+    if (!v || !btn) return;
+    btn.addEventListener("click", function () {
+      v.muted = false; v.controls = true; box.classList.add("is-playing");
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    });
+    v.addEventListener("ended", function () { v.controls = false; box.classList.remove("is-playing"); });
+  });
+})();
