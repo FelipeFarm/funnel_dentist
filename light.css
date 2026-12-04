@@ -1,0 +1,152 @@
+/* =====================================================================
+   LIGHT THEME: loads after styles.css (see light.html).
+   Matches theideafarm.net: cream page, white cards, deep green accents,
+   mint buttons, Archivo headings with a Georgia accent word.
+   The hero and the final CTA stay dark, like the main site.
+   ===================================================================== */
+:root{
+  color-scheme:light;
+  --bg:#fbfaf6;
+  --bg-alt:#eef7f1;
+  --tint:#eef7f1;
+  --surface:#ffffff;
+  --surface-2:#f3f6f1;
+  --line:rgba(15,26,19,.12);
+  --line-soft:rgba(15,26,19,.08);
+  --text:#0f1a13;
+  --muted:#4f5e55;
+  --green:#158061;
+  --green-dk:#00573d;
+  --green-lt:#00573d;      /* labels and checks on light */
+  --gold:#00573d;          /* accent text (was gold on dark) */
+  --gold-2:#158061;
+  --mint:#5ccb8a;          /* buttons */
+  --mint-hover:#47b877;
+  --ink:#06120b;
+  --ph:#8a5a12;
+  --radius:16px;
+  --radius-sm:10px;
+  --shadow:0 1px 2px rgba(15,26,19,.05),0 12px 32px -14px rgba(0,87,61,.22);
+  --font-h:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --font-s:Georgia,"Times New Roman",serif;
+}
+
+/* Dark islands: hero and final CTA keep the dark tokens */
+.hero,.final{
+  color-scheme:dark;
+  --bg:#07120c;
+  --bg-alt:#0b1a12;
+  --surface:#10241a;
+  --surface-2:#163024;
+  --line:#24412f;
+  --text:#f2f5f1;
+  --muted:#a9b9ae;
+  --green-lt:#8ff0b8;
+  --gold:#8ff0b8;
+  --gold-2:#b7f5d0;
+  --shadow:0 24px 60px -24px rgba(0,0,0,.7);
+  color:var(--text);
+}
+.final{background:radial-gradient(700px 360px at 50% 0%,rgba(21,128,97,.4),transparent 70%),#04261a}
+
+body{background:var(--bg);color:var(--text)}
+a{color:var(--gold)}
+a:hover{color:var(--gold-2)}
+
+/* Type */
+h1,h2,h3,h4{font-family:var(--font-h);font-weight:600;letter-spacing:-.02em}
+h1{font-weight:700}
+h1 em,h2 em,h3 em{font-family:var(--font-s);font-style:normal;font-weight:400;color:var(--gold);letter-spacing:-.01em}
+.eyebrow{color:var(--muted);letter-spacing:.16em}
+.hero .eyebrow,.final .eyebrow{color:#9fe8bf}
+.ph{color:var(--ph);outline-color:rgba(138,90,18,.45)}
+.dot{background:#2fae6c}
+
+/* Buttons: mint with dark ink, squarer corners like the main site */
+.btn{font-family:var(--font-h);font-weight:600;border-radius:8px}
+.btn--primary{background:var(--mint);color:var(--ink);box-shadow:0 10px 30px -12px rgba(92,203,138,.7)}
+.btn--primary:hover{background:var(--mint-hover);color:var(--ink);box-shadow:0 16px 36px -12px rgba(92,203,138,.85)}
+.btn--ghost{color:var(--text);border-color:rgba(15,26,19,.22);background:#fff}
+.btn--ghost:hover{border-color:var(--green-dk);color:var(--green-dk)}
+.hero .btn--ghost,.final .btn--ghost{color:#fff;background:rgba(4,20,13,.35);border-color:rgba(255,255,255,.35)}
+.hero .btn--ghost:hover,.final .btn--ghost:hover{color:#fff;border-color:rgba(255,255,255,.75)}
+
+/* Nav */
+.nav{background:rgba(251,250,246,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+.logo img{filter:none}
+.logo__tag{background:var(--tint);color:var(--green-dk)}
+.nav__links a{color:var(--muted)}
+.nav__links a:hover{color:var(--text)}
+
+/* Hero: white proof card on the dark video, like the main site */
+.hero .proof-card{background:#fff;color:#0f1a13;border:0;backdrop-filter:none;box-shadow:0 30px 70px -20px rgba(0,0,0,.55)}
+.hero .proof-card__tag{color:#00573d}
+.hero .proof-card__nums strong{color:#00573d}
+.hero .proof-card__nums span,.hero .proof-card__foot{color:#4f5e55}
+.hero .proof-card__foot{border-top-color:rgba(15,26,19,.1)}
+.hero .stat{background:rgba(16,36,26,.72);backdrop-filter:blur(8px)}
+
+/* Ticker */
+.ticker{background:#fff;border-color:var(--line-soft)}
+.ticker__label{background:var(--mint);color:var(--ink)}
+.ticker__item::after{color:var(--mint)}
+
+/* Sections */
+.section--alt{background:linear-gradient(180deg,var(--tint) 0%,var(--bg) 100%)}
+
+/* Cards share one look: white, hairline border, soft green shadow */
+.case-block,.funnel-chart,.case,.win,.phase,.ai__card,.card,.calc,.step,.panel,.faq details{background:#fff;border-color:var(--line);box-shadow:var(--shadow)}
+.tab{background:#fff;border-color:var(--line)}
+.tab.is-active{background:var(--tint);border-color:var(--green-dk);color:var(--text)}
+.funnel-chart{background:#fff}
+
+/* Case study details */
+.x-list li::before{color:#c0442e}
+blockquote{border-left-color:var(--mint)}
+.bar{background:var(--surface-2)}
+.bar::before{background:linear-gradient(90deg,#cdebd9,#a6dfbf)}
+.bar--gold::before{background:linear-gradient(90deg,#7fd6a3,var(--mint))}
+.steps-list li::before{background:var(--green-dk);color:#fff}
+
+/* Timeline + pills */
+.phase--hl{border-color:var(--green-dk);box-shadow:0 0 0 1px rgba(0,87,61,.15),var(--shadow)}
+.pill{background:var(--tint);color:var(--green-dk)}
+.pill--alt{background:#fdf1dc;color:#8a5a12}
+
+/* Founder */
+.team__stats div{border-left-color:var(--mint)}
+.platforms__row span{background:#fff;border-color:var(--line)}
+
+/* Links on cards */
+.card--link:hover{border-color:var(--green-dk)}
+
+/* Calculator */
+.calc__out div{background:var(--tint)}
+.calc__verdict{border-left-color:var(--mint)}
+
+/* FAQ */
+.faq details[open]{border-color:rgba(0,87,61,.4)}
+.faq summary::after{color:var(--green-dk)}
+
+/* Forms */
+input,select{background:#fff;border-color:rgba(15,26,19,.18);color:var(--text)}
+input:focus,select:focus{border-color:var(--green-dk);box-shadow:0 0 0 3px rgba(92,203,138,.25)}
+input.invalid,select.invalid{border-color:#d64545}
+.final input,.final select{background:#163024;border-color:#24412f;color:#f2f5f1}
+
+/* Footer + modal */
+.footer{border-top-color:var(--line-soft)}
+.footer__contact a:hover,.footer nav a:hover{color:var(--green-dk)}
+.disclaimer{color:#6b7a70}
+.modal__backdrop{background:rgba(15,26,19,.55)}
+.modal__dialog{background:var(--bg);border-color:var(--line)}
+.progress{background:var(--tint)}
+.progress span{background:var(--mint)}
+.form-error{color:#c0392b}
+
+@media (max-width:960px){
+  .nav__links{background:var(--bg)}
+}
+@media (max-width:640px){
+  .sticky-cta{background:rgba(251,250,246,.95);border-top-color:var(--line-soft)}
+}
