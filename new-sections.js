@@ -1,42 +1,46 @@
-/* "6 ways" calculator, same formulas as the Growth System sheet:
-   Leads = Prospects × Conversion · Customers = Leads × Conversion
-   Revenue = Customers × Avg # of sales × Avg $ sale · Profit = Revenue × Margin
-   New # = input × (1 + Increase by %) */
+/* "6 ways" calculator, Future View from the Growth System sheet.
+   Grey cells are inputs. It works back from the profit you want:
+   Revenue = Profit / Margin · Patients = Revenue / (Avg # of sales × Avg $ sale)
+   Leads = Patients / Conversion · Prospects = Leads / Conversion
+   Possibilities (New #): each lever × (1 + Increase by %), then
+   Leads = Prospects × Conv · Patients = Leads × Conv · Revenue = Patients × # × $ · Profit = Revenue × Margin */
 (function () {
   var box = document.getElementById("sixways");
   if (!box) return;
   var row = function (k) { return box.querySelector('.ns-row[data-key="' + k + '"]'); };
-  var get = function (k, w) { var el = row(k).querySelector("[data-" + w + "]"); return el ? (+el.value || 0) : 0; };
+  var num = function (k, w) { var el = row(k).querySelector("[data-" + w + "]"); return el ? (+el.value || 0) : 0; };
   var pct = ["conv1", "conv2", "margin"];
+  var cur = function (k) { var v = num(k, "cur"); return pct.indexOf(k) > -1 ? v / 100 : v; };
+  var grow = function (k) { return 1 + num(k, "inc") / 100; };
   var money = function (n) { return "$" + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
-  var num = function (n, d) { return n.toLocaleString(undefined, { maximumFractionDigits: d || 0 }); };
-  function model(newer) {
-    var m = {};
-    ["prospects", "conv1", "conv2", "sales", "ticket", "margin"].forEach(function (k) {
-      var v = get(k, "cur"); if (pct.indexOf(k) > -1) v /= 100;
-      m[k] = newer ? v * (1 + get(k, "inc") / 100) : v;
-    });
-    m.leads = m.prospects * m.conv1;
-    m.customers = m.leads * m.conv2;
-    m.revenue = m.customers * m.sales * m.ticket;
-    m.profit = m.revenue * m.margin;
-    return m;
-  }
+  var fmtN = function (n, d) { return isFinite(n) ? n.toLocaleString(undefined, { maximumFractionDigits: d }) : "–"; };
   function fmt(k, v) {
+    if (!isFinite(v)) return "–";
     if (k === "revenue" || k === "profit" || k === "ticket") return money(v);
-    if (pct.indexOf(k) > -1) return num(v * 100, 2) + "%";
-    return num(v, k === "sales" || k === "customers" ? 2 : 0);
+    if (pct.indexOf(k) > -1) return fmtN(v * 100, 2) + "%";
+    if (k === "prospects") return fmtN(v, 0);
+    return fmtN(v, 2);
   }
-  function up(a, b) { return (a ? Math.round((b - a) / a * 100) : 0) + "%"; }
   function run() {
-    var c = model(false), n = model(true);
-    ["leads", "customers", "revenue", "profit"].forEach(function (k) { row(k).querySelector(".ns-cur").textContent = fmt(k, c[k]); });
-    ["prospects", "conv1", "leads", "conv2", "customers", "sales", "ticket", "revenue", "margin", "profit"].forEach(function (k) {
-      row(k).querySelector(".ns-new").textContent = fmt(k, n[k]);
-    });
-    document.getElementById("nsRevUp").textContent = money(n.revenue - c.revenue);
+    var c = { conv1: cur("conv1"), conv2: cur("conv2"), sales: cur("sales"), ticket: cur("ticket"), margin: cur("margin"), profit: cur("profit") };
+    c.revenue = c.profit / c.margin;
+    c.customers = c.revenue / (c.sales * c.ticket);
+    c.leads = c.customers / c.conv2;
+    c.prospects = c.leads / c.conv1;
+    var n = {
+      prospects: c.prospects * grow("prospects"), conv1: c.conv1 * grow("conv1"), conv2: c.conv2 * grow("conv2"),
+      sales: c.sales * grow("sales"), ticket: c.ticket * grow("ticket"), margin: c.margin * grow("margin")
+    };
+    n.leads = n.prospects * n.conv1;
+    n.customers = n.leads * n.conv2;
+    n.revenue = n.customers * n.sales * n.ticket;
+    n.profit = n.revenue * n.margin;
+    ["prospects", "leads", "customers", "revenue"].forEach(function (k) { row(k).querySelector(".ns-cur").textContent = fmt(k, c[k]); });
+    Object.keys(n).forEach(function (k) { var o = row(k) && row(k).querySelector(".ns-new"); if (o) o.textContent = fmt(k, n[k]); });
+    var up = function (a, b) { return isFinite(a) && a ? Math.round((b - a) / a * 100) + "%" : "–"; };
+    document.getElementById("nsRevUp").textContent = fmt("revenue", n.revenue - c.revenue);
     document.getElementById("nsRevUpPct").textContent = up(c.revenue, n.revenue);
-    document.getElementById("nsProfUp").textContent = money(n.profit - c.profit);
+    document.getElementById("nsProfUp").textContent = fmt("profit", n.profit - c.profit);
     document.getElementById("nsProfUpPct").textContent = up(c.profit, n.profit);
   }
   box.addEventListener("input", run);

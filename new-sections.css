@@ -80,14 +80,14 @@
 @media (max-width:640px){.ns-stages,.ns-totals{grid-template-columns:1fr}.ns-bar{display:none}}
 
 /* Dental client logos (trust strip under the hero) */
-.ns-logos{padding:0 0 3.5rem}
+.ns-logos{padding:2.6rem 0}
 .ns-logos__title{text-align:center;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--ns-muted);margin:0 0 1.2rem}
-.ns-logos__row{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;list-style:none;margin:0;padding:0}
-.ns-logos__row li{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:14px;height:104px;display:grid;place-items:center;padding:1rem 1.4rem;box-shadow:0 10px 30px -22px rgba(0,0,0,.35)}
+.ns-logos__row{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;list-style:none;margin:0;padding:0}
+.ns-logos__row li{flex:0 1 calc((100% - 3rem)/4);background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:14px;height:104px;display:grid;place-items:center;padding:1rem 1.4rem;box-shadow:0 10px 30px -22px rgba(0,0,0,.35)}
 .ns-logos__row img{max-width:100%;max-height:64px;width:auto;height:auto;object-fit:contain}
 .ns-logos__row img.is-wide{max-height:40px}
-@media (max-width:1020px){.ns-logos__row{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:760px){.ns-logos__row{grid-template-columns:1fr 1fr}.ns-logos__row li{height:88px}.ns-logos__row li:last-child:nth-child(odd){grid-column:1/-1}}
+@media (max-width:1020px){.ns-logos__row li{flex-basis:calc((100% - 2rem)/3)}}
+@media (max-width:760px){.ns-logos__row li{flex-basis:calc((100% - 1rem)/2);height:88px}}
 
 /* Menu: transparent over the hero video, solid bar after scrolling (as on theideafarm.net) */
 .nav.ns-nav{position:fixed!important;top:0;left:0;right:0;z-index:50;background:transparent!important;border-bottom:1px solid transparent;box-shadow:none;transition:background .3s,box-shadow .3s,border-color .3s}
@@ -123,3 +123,36 @@
 .hero__media .ns-hv ~ .proof-card .proof-card__tag{grid-column:1/-1}
 .hero__media .ns-hv ~ .proof-card .proof-card__nums{margin:0}
 @media (max-width:640px){.hero__media .ns-hv ~ .proof-card{grid-template-columns:1fr}}
+
+/* 9 steps in 4 stages: vertical timeline */
+.ticker[hidden]{display:none!important}
+.ns-tl{list-style:none;margin:2.2rem 0 0;padding:0 0 0 2.6rem;position:relative}
+.ns-tl::before{content:"";position:absolute;left:.55rem;top:.6rem;bottom:.6rem;width:2px;background:linear-gradient(var(--ns-green),var(--ns-gold) 70%,var(--ns-line))}
+.ns-tl__item{position:relative;display:grid;grid-template-columns:12rem 1fr;gap:2rem;border:1px solid var(--ns-line);border-radius:var(--ns-r);padding:1.8rem 2rem;margin-bottom:1rem;background:var(--ns-soft)}
+.ns-tl__item::before{content:"";position:absolute;left:calc(-2.6rem + .55rem - 6px);top:2.1rem;width:14px;height:14px;border-radius:50%;background:var(--ns-green);box-shadow:0 0 0 5px color-mix(in srgb,var(--ns-green) 18%,transparent)}
+.ns-tl__side{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem}
+.ns-tl__pill{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--ns-green);color:#fff;border-radius:999px;padding:.25rem .7rem}
+.ns-tl__pill--gold{background:var(--ns-gold);color:#292929}
+.ns-tl__tag{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ns-green);margin-top:.4rem}
+.ns-tl__num{font-size:3rem;font-weight:800;line-height:1;letter-spacing:-.02em}
+.ns-tl__lbl{font-size:.85rem;color:var(--ns-muted)}
+.ns-tl__body h3{margin:0 0 .35rem;font-size:1.3rem}
+.ns-tl__body h3 span{font-weight:600}
+.ns-tl__body>p{margin:0 0 1rem;color:var(--ns-muted)}
+.ns-tl__steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.6rem}
+.ns-tl__steps--one{grid-template-columns:1fr}
+.ns-tl__steps li{display:flex;gap:.75rem}
+.ns-tl__steps i{font-style:normal;font-size:.72rem;font-weight:800;color:#292929;background:var(--ns-gold);border-radius:6px;height:1.5rem;min-width:1.9rem;display:grid;place-items:center;flex:none}
+.ns-tl__steps b{display:block;font-size:.98rem;margin-bottom:.15rem}
+.ns-tl__steps span{display:block;color:var(--ns-muted);font-size:.88rem;line-height:1.45}
+.ns-tl__body .ns-gate{margin:.4rem 0 1rem}
+.ns-tl__body .ns-review{margin:1.2rem 0 0;max-width:34rem}
+.ns-tl__mile{position:relative;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.4rem 0 1.4rem;font-size:.85rem}
+.ns-tl__mile::before{content:"";position:absolute;left:calc(-2.6rem + .55rem - 10px);top:50%;margin-top:-11px;width:22px;height:22px;border-radius:50%;background:var(--ns-gold);box-shadow:0 0 0 6px color-mix(in srgb,var(--ns-gold) 25%,transparent)}
+.ns-tl__mile b{letter-spacing:.1em;text-transform:uppercase}
+.ns-tl__mile span{color:var(--ns-muted);font-weight:600}
+@media (max-width:860px){.ns-tl__item{grid-template-columns:1fr;gap:1rem;padding:1.4rem}.ns-tl__side{flex-direction:row;flex-wrap:wrap;align-items:center;gap:.5rem .8rem}.ns-tl__num{font-size:2rem;order:-1}.ns-tl__tag{margin:0}}
+@media (max-width:640px){.ns-tl{padding-left:1.8rem}.ns-tl::before{left:.35rem}.ns-tl__item::before{left:calc(-1.8rem + .35rem - 6px)}.ns-tl__mile::before{left:calc(-1.8rem + .35rem - 10px)}.ns-tl__steps{grid-template-columns:1fr}}
+
+/* Future-view calculator: Profit row is the goal you type in */
+.ns-row[data-key="profit"]{background:color-mix(in srgb,var(--ns-gold) 14%,transparent);border-radius:8px;border-bottom-color:transparent;padding-inline:.4rem}
