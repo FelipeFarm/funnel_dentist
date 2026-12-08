@@ -71,3 +71,16 @@
     v.addEventListener("ended", function () { v.controls = false; box.classList.remove("is-playing"); });
   });
 })();
+
+/* Logo line: copy the logos once so the scroll loops without a gap */
+(function () {
+  var box = document.querySelector(".ns-marquee"), row = box && box.querySelector(".ns-logos__row");
+  if (!row) return;
+  Array.prototype.slice.call(row.children).forEach(function (li) {
+    var copy = li.cloneNode(true); copy.setAttribute("aria-hidden", "true");
+    var img = copy.querySelector("img"); if (img) img.alt = "";
+    row.appendChild(copy);
+  });
+  box.style.setProperty("--ns-dur", (row.children.length * 3.5) + "s");
+  box.classList.add("is-running");
+})();
