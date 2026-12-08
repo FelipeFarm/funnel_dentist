@@ -22,7 +22,27 @@
     e.range.style.setProperty("--p", ((Math.min(Math.max(v, min), max) - min) / (max - min) * 100) + "%");
     if (document.activeElement !== e.box) e.box.value = money.indexOf(k) > -1 ? fmt(v) : String(v);
   }
-  function out(k, txt) { box.querySelectorAll('[data-o="' + k + '"]').forEach(function (n) { n.textContent = txt; }); }
+  /* Outputs roll to new numbers and changed funnel bars pulse (skipped for reduce-motion). */
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function out(k, txt) {
+    box.querySelectorAll('[data-o="' + k + '"]').forEach(function (n) {
+      var m = /^(\$?)([\d,]+)$/.exec(txt);
+      var to = m ? +m[2].replace(/,/g, "") : null;
+      if (still || !m || !box.classList.contains("is-live")) { cancelAnimationFrame(n._raf); n.textContent = txt; n._v = to; return; }
+      var from = n._v == null ? to : n._v;
+      n._v = to;
+      if (from === to) { if (!n._raf) n.textContent = txt; return; }
+      cancelAnimationFrame(n._raf);
+      var t0 = performance.now(), dur = box._countDur || 450;
+      (function step(t) {
+        var q = Math.min(1, (t - t0) / dur); q = 1 - Math.pow(1 - q, 3);
+        n.textContent = m[1] + fmt(Math.round(from + (to - from) * q));
+        n._raf = q < 1 ? requestAnimationFrame(step) : 0;
+      })(t0);
+      var bar = n.closest(".ns-fun__bar");
+      if (bar && !box._countDur) { bar.classList.remove("is-bump"); void bar.offsetWidth; bar.classList.add("is-bump"); }
+    });
+  }
 
   function run() {
     var revenue = state.profit / (state.margin / 100);
@@ -58,6 +78,18 @@
     keys.forEach(function (k) { state[k] = +el(k).range.dataset.def; paint(k); }); run();
   });
   run();
+  // Funnel entrance: bars grow in and numbers count up the first time it scrolls into view.
+  if (!still && "IntersectionObserver" in window) {
+    box.classList.add("is-pre");
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      box.querySelectorAll("[data-o]").forEach(function (n) { if (n._v != null) n._v = 0; });
+      box.classList.remove("is-pre"); box.classList.add("is-live");
+      box._countDur = 1100; run(); box._countDur = 0;
+    }, { threshold: 0.35 });
+    io.observe(box.querySelector(".ns-fun") || box);
+  }
 })();
 
 /* Menu: solid after scrolling, and while the mobile menu is open */

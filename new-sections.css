@@ -474,3 +474,43 @@
 @media (max-width:860px){
   .ns-cx__card--hero,.ns-cx__card:not(.ns-cx__card--hero){flex:none}
 }
+
+/* ===== Calculator funnel: light animation ===== */
+.ns-fun__bar{position:relative;overflow:hidden;transition:width .3s,transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.ns-fun__rate{transition:opacity .5s,transform .5s}
+/* entrance: bars grow from the middle, one after another */
+.ns-cx.is-pre .ns-fun__bar{opacity:0;transform:scaleX(.55)}
+.ns-cx.is-pre .ns-fun__rate{opacity:0;transform:translateY(-6px)}
+.ns-fun>li:nth-child(2){transition-delay:.15s}
+.ns-fun>li:nth-child(3){transition-delay:.25s}
+.ns-fun>li:nth-child(4){transition-delay:.4s}
+.ns-fun>li:nth-child(5){transition-delay:.5s}
+.ns-cx.is-live .ns-fun>li{transition-delay:0s}
+/* soft pulse when a number changes */
+.ns-fun__bar.is-bump{animation:ns-bump .7s ease-out}
+@keyframes ns-bump{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ns-green) 45%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+/* a faint shine passes over each bar now and then */
+.ns-fun__bar::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%)}
+.ns-cx.is-live .ns-fun__bar::after{animation:ns-shine 6s ease-in-out infinite}
+.ns-cx.is-live .ns-fun>li:nth-child(3)::after{animation-delay:.35s}
+.ns-cx.is-live .ns-fun>li:nth-child(5)::after{animation-delay:.7s}
+@keyframes ns-shine{0%,70%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
+.ns--dark .ns-fun__bar::after{background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.12) 50%,transparent 70%)}
+/* arrows bob gently */
+.ns-fun__rate::before{display:inline-block}
+.ns-cx.is-live .ns-fun__rate::before{animation:ns-bob 1.8s ease-in-out infinite}
+@keyframes ns-bob{0%,100%{transform:translateY(-1px)}50%{transform:translateY(3px)}}
+.ns-fun__bar>*{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){
+  .ns-fun__bar,.ns-fun__rate{transition:none}
+  .ns-fun__bar::after,.ns-fun__rate::before,.ns-fun__bar.is-bump{animation:none!important}
+}
+
+/* ===== Dark band: logos + calculator on the light page ===== */
+.ns-band{background:#0e1f17;color:#eef3ef}
+.ns-band h2,.ns-band h3,.ns-band h4{color:#fff}
+.ns-band h2 em{color:#46c08f}
+.ns-band .sub,.ns-band .micro,.ns-band .ns-logos__title{color:rgba(238,243,239,.72)}
+.ns-logos.ns-band{padding-bottom:2.5rem}
+.ns-logos.ns-band+.ns-band{padding-top:clamp(2.5rem,5vw,4rem)}
+.ns-band .ns-marquee{mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
