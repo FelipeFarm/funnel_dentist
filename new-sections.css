@@ -463,3 +463,14 @@
   .ns-df__media{order:-1;aspect-ratio:16/10}
 }
 @media (prefers-reduced-motion:reduce){.ns-df__body,.ns-df__body p,.ns-df__media img,.ns-df__tab{transition:none}}
+
+/* Calculator: results column fills the full height (no empty band top and bottom) */
+.ns-cx__out{justify-content:flex-start}
+.ns-cx__card--hero{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
+.ns-cx__card:not(.ns-cx__card--hero){flex:1.6 1 auto;display:flex;flex-direction:column}
+.ns-cx__card:not(.ns-cx__card--hero) .ns-fun{flex:1;justify-content:space-evenly;gap:.15rem}
+.ns-cx__card:not(.ns-cx__card--hero) .ns-fun__bar{padding-block:.85rem}
+.ns-cx__cta{margin-top:0}
+@media (max-width:860px){
+  .ns-cx__card--hero,.ns-cx__card:not(.ns-cx__card--hero){flex:none}
+}
