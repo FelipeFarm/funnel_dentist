@@ -1,49 +1,62 @@
-/* "6 ways" calculator, Future View from the Growth System sheet.
-   Grey cells are inputs. It works back from the profit you want:
-   Revenue = Profit / Margin · Patients = Revenue / (Avg # of sales × Avg $ sale)
-   Leads = Patients / Conversion · Prospects = Leads / Conversion
-   Possibilities (New #): each lever × (1 + Increase by %), then
-   Leads = Prospects × Conv · Patients = Leads × Conv · Revenue = Patients × # × $ · Profit = Revenue × Margin */
+/* "6 ways" calculator: the Future View from the Growth sheet, as sliders.
+   It works back from the profit you want:
+   Revenue = Profit / Margin
+   Patients = Revenue / (Average number of sales × Average dollar sale)   (average number of sales is 1)
+   Leads = Patients / Conversion (leads to patients)
+   Prospects = Leads / Conversion (prospects to leads)
+   Each slider has a number box next to it; typing a value past the slider's end is allowed. */
 (function () {
   var box = document.getElementById("sixways");
   if (!box) return;
-  var row = function (k) { return box.querySelector('.ns-row[data-key="' + k + '"]'); };
-  var num = function (k, w) { var el = row(k).querySelector("[data-" + w + "]"); return el ? (+el.value || 0) : 0; };
-  var pct = ["conv1", "conv2", "margin"];
-  var cur = function (k) { var v = num(k, "cur"); return pct.indexOf(k) > -1 ? v / 100 : v; };
-  var grow = function (k) { return 1 + num(k, "inc") / 100; };
-  var money = function (n) { return "$" + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
-  var fmtN = function (n, d) { return isFinite(n) ? n.toLocaleString(undefined, { maximumFractionDigits: d }) : "–"; };
-  function fmt(k, v) {
-    if (!isFinite(v)) return "–";
-    if (k === "revenue" || k === "profit" || k === "ticket") return money(v);
-    if (pct.indexOf(k) > -1) return fmtN(v * 100, 2) + "%";
-    if (k === "prospects") return fmtN(v, 0);
-    return fmtN(v, 2);
+  var keys = ["profit", "ticket", "conv1", "conv2", "margin"];
+  var money = ["profit", "ticket"];
+  var ok = function (n) { return isFinite(n) && !isNaN(n) && n > 0; };
+  var fmt = function (n, d) { return n.toLocaleString("en-US", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); };
+  var parse = function (s) { return parseFloat(String(s).replace(/[^0-9.]/g, "")); };
+  var state = {};
+  var el = function (k) { var w = box.querySelector('.ns-sl[data-key="' + k + '"]'); return { range: w.querySelector('input[type="range"]'), box: w.querySelector('input[type="text"]') }; };
+
+  function paint(k) {
+    var e = el(k), v = state[k], min = +e.range.min, max = +e.range.max;
+    e.range.value = Math.min(Math.max(v, min), max);
+    e.range.style.setProperty("--p", ((Math.min(Math.max(v, min), max) - min) / (max - min) * 100) + "%");
+    if (document.activeElement !== e.box) e.box.value = money.indexOf(k) > -1 ? fmt(v) : String(v);
   }
+  function out(k, txt) { box.querySelectorAll('[data-o="' + k + '"]').forEach(function (n) { n.textContent = txt; }); }
+
   function run() {
-    var c = { conv1: cur("conv1"), conv2: cur("conv2"), sales: cur("sales"), ticket: cur("ticket"), margin: cur("margin"), profit: cur("profit") };
-    c.revenue = c.profit / c.margin;
-    c.customers = c.revenue / (c.sales * c.ticket);
-    c.leads = c.customers / c.conv2;
-    c.prospects = c.leads / c.conv1;
-    var n = {
-      prospects: c.prospects * grow("prospects"), conv1: c.conv1 * grow("conv1"), conv2: c.conv2 * grow("conv2"),
-      sales: c.sales * grow("sales"), ticket: c.ticket * grow("ticket"), margin: c.margin * grow("margin")
-    };
-    n.leads = n.prospects * n.conv1;
-    n.customers = n.leads * n.conv2;
-    n.revenue = n.customers * n.sales * n.ticket;
-    n.profit = n.revenue * n.margin;
-    ["prospects", "leads", "customers", "revenue"].forEach(function (k) { row(k).querySelector(".ns-cur").textContent = fmt(k, c[k]); });
-    Object.keys(n).forEach(function (k) { var o = row(k) && row(k).querySelector(".ns-new"); if (o) o.textContent = fmt(k, n[k]); });
-    var up = function (a, b) { return isFinite(a) && a ? Math.round((b - a) / a * 100) + "%" : "–"; };
-    document.getElementById("nsRevUp").textContent = fmt("revenue", n.revenue - c.revenue);
-    document.getElementById("nsRevUpPct").textContent = up(c.revenue, n.revenue);
-    document.getElementById("nsProfUp").textContent = fmt("profit", n.profit - c.profit);
-    document.getElementById("nsProfUpPct").textContent = up(c.profit, n.profit);
+    var revenue = state.profit / (state.margin / 100);
+    var patients = revenue / (1 * state.ticket);
+    var leads = patients / (state.conv2 / 100);
+    var prospects = leads / (state.conv1 / 100);
+    var good = ok(revenue) && ok(patients) && ok(leads) && ok(prospects);
+    var up = function (n) { return good ? fmt(Math.ceil(n - 1e-9)) : "–"; };
+    out("profit", "$" + fmt(state.profit));
+    out("customers", up(patients));
+    out("week", good ? fmt(Math.max(1, Math.round(patients / 4.33))) : "–");
+    out("leads", up(leads));
+    out("prospects", up(prospects));
+    out("revenue", good ? "$" + fmt(revenue) : "–");
+    out("conv1", state.conv1 + "%");
+    out("conv2", state.conv2 + "%");
+    out("margin", state.margin + "%");
+    var sum = box.querySelector(".ns-more__sum");
+    if (sum) sum.textContent = state.conv1 + "% · " + state.conv2 + "% · " + state.margin + "% margin";
+    box.classList.toggle("is-changed", keys.some(function (k) { return state[k] !== +el(k).range.dataset.def; }));
   }
-  box.addEventListener("input", run);
+
+  keys.forEach(function (k) {
+    var e = el(k);
+    state[k] = +e.range.dataset.def;
+    e.range.addEventListener("input", function () { state[k] = +e.range.value; paint(k); run(); });
+    e.box.addEventListener("input", function () { var v = parse(e.box.value); if (ok(v)) { state[k] = v; paint(k); run(); } });
+    e.box.addEventListener("blur", function () { paint(k); });
+    e.box.addEventListener("keydown", function (ev) { if (ev.key === "Enter") e.box.blur(); });
+    paint(k);
+  });
+  box.querySelector(".ns-cx__reset").addEventListener("click", function () {
+    keys.forEach(function (k) { state[k] = +el(k).range.dataset.def; paint(k); }); run();
+  });
   run();
 })();
 

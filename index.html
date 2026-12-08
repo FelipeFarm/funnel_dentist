@@ -431,88 +431,58 @@
   </div>
 </section>
 
-<!-- ============ THE MATH ("6 ways" calculator, Future View from the Growth sheet) ============ -->
+<!-- ============ THE MATH (Future View calculator from the "6 ways" sheet) ============ -->
 <section class="section ns" id="math">
   <div class="wrap">
     <p class="eyebrow">The math</p>
-    <h2>Start with the profit you want. <em>Work back</em> to the patients.</h2>
-    <p class="sub">This is the sheet we use on the call. Change only the grey cells: put in the profit you want and your numbers, and it works back to the revenue, patients, leads and prospects you need. Then raise any lever in the "Increase by %" column to see what it does.</p>
+    <h2>How many new patients does your goal <em>take?</em></h2>
+    <p class="sub">Move the sliders. Start with the profit you want each month and see the patients, leads and prospects it takes to get there.</p>
 
-    <div class="ns-calc" id="sixways">
-      <div class="ns-row ns-head"><span></span><span>Steps</span><span>Future view</span><span>Increase by %</span><span>New #</span></div>
-      <div class="ns-row ns-out" data-key="prospects">
-        <span class="ns-tag">Output</span>
-        <span class="ns-label">Prospects<small>People who need to see you</small></span>
-        <output class="ns-cur"></output>
-        <input type="number" data-inc value="12" step="1" aria-label="Increase Prospects by %">
-        <output class="ns-new"></output>
+    <div class="ns-calc ns-cx" id="sixways">
+      <div class="ns-cx__in">
+        <div class="ns-sl ns-sl--main" data-key="profit">
+          <div class="ns-sl__top"><label for="cx-profit">Profit you want<small>Per month, before tax</small></label><span class="ns-sl__val">$<input type="text" inputmode="numeric" id="cx-profit-n" aria-label="Profit you want per month, in dollars"></span></div>
+          <input type="range" id="cx-profit" min="5000" max="150000" step="1000" value="35000" data-def="35000">
+          <div class="ns-sl__ends"><span>$5k</span><span>$150k+</span></div>
+        </div>
+        <div class="ns-sl" data-key="ticket">
+          <div class="ns-sl__top"><label for="cx-ticket">Average dollar sale<small>What a new patient is worth to you</small></label><span class="ns-sl__val">$<input type="text" inputmode="numeric" id="cx-ticket-n" aria-label="Average dollar sale, in dollars"></span></div>
+          <input type="range" id="cx-ticket" min="200" max="10000" step="100" value="2000" data-def="2000">
+          <div class="ns-sl__ends"><span>$200</span><span>$10k+</span></div>
+        </div>
+
+        <details class="ns-more">
+          <summary><span>Your rates</span><em class="ns-more__sum"></em></summary>
+          <div class="ns-sl ns-sl--sm" data-key="conv1">
+            <div class="ns-sl__top"><label for="cx-conv1">Prospects who become leads</label><span class="ns-sl__val"><input type="text" inputmode="decimal" id="cx-conv1-n" aria-label="Prospects who become leads, percent">%</span></div>
+            <input type="range" id="cx-conv1" min="1" max="20" step="0.5" value="5" data-def="5">
+          </div>
+          <div class="ns-sl ns-sl--sm" data-key="conv2">
+            <div class="ns-sl__top"><label for="cx-conv2">Leads who become patients</label><span class="ns-sl__val"><input type="text" inputmode="decimal" id="cx-conv2-n" aria-label="Leads who become patients, percent">%</span></div>
+            <input type="range" id="cx-conv2" min="5" max="60" step="1" value="25" data-def="25">
+          </div>
+          <div class="ns-sl ns-sl--sm" data-key="margin">
+            <div class="ns-sl__top"><label for="cx-margin">Margin</label><span class="ns-sl__val"><input type="text" inputmode="decimal" id="cx-margin-n" aria-label="Margin, percent">%</span></div>
+            <input type="range" id="cx-margin" min="10" max="80" step="1" value="40" data-def="40">
+          </div>
+          <p class="ns-more__note">Average number of sales per patient is set to 1, as on our sheet.</p>
+        </details>
+        <button type="button" class="ns-cx__reset">Reset to the example</button>
       </div>
-      <div class="ns-row" data-key="conv1">
-        <span class="ns-tag">Input</span>
-        <span class="ns-label">Conversion<small>% of prospects who become leads</small></span>
-        <input type="number" data-cur value="5" min="0" step="0.1" max="100" aria-label="Conversion">
-        <input type="number" data-inc value="0" step="1" aria-label="Increase Conversion by %">
-        <output class="ns-new"></output>
-      </div>
-      <div class="ns-row ns-out" data-key="leads">
-        <span class="ns-tag">Output</span>
-        <span class="ns-label">Leads<small>Leads you need to generate</small></span>
-        <output class="ns-cur"></output>
-        <span></span>
-        <output class="ns-new"></output>
-      </div>
-      <div class="ns-row" data-key="conv2">
-        <span class="ns-tag">Input</span>
-        <span class="ns-label">Conversion<small>% of leads who become patients</small></span>
-        <input type="number" data-cur value="35" min="0" step="0.5" max="100" aria-label="Conversion">
-        <input type="number" data-inc value="5" step="1" aria-label="Increase Conversion by %">
-        <output class="ns-new"></output>
-      </div>
-      <div class="ns-row ns-out" data-key="customers">
-        <span class="ns-tag">Output</span>
-        <span class="ns-label">Patients<small>New patients you need</small></span>
-        <output class="ns-cur"></output>
-        <span></span>
-        <output class="ns-new"></output>
-      </div>
-      <div class="ns-row" data-key="sales">
-        <span class="ns-tag">Input</span>
-        <span class="ns-label">Average number of sales<small>Times you sell to each patient</small></span>
-        <input type="number" data-cur value="1" min="0" step="0.1" aria-label="Average number of sales">
-        <input type="number" data-inc value="0" step="1" aria-label="Increase Average number of sales by %">
-        <output class="ns-new"></output>
-      </div>
-      <div class="ns-row" data-key="ticket">
-        <span class="ns-tag">Input</span>
-        <span class="ns-label">Average dollar sale<small>What a patient is worth on average</small></span>
-        <input type="number" data-cur value="3500" min="0" step="50" aria-label="Average dollar sale">
-        <input type="number" data-inc value="0" step="1" aria-label="Increase Average dollar sale by %">
-        <output class="ns-new"></output>
-      </div>
-      <div class="ns-row ns-out" data-key="revenue">
-        <span class="ns-tag">Output</span>
-        <span class="ns-label">Revenue<small>What the practice needs to earn</small></span>
-        <output class="ns-cur"></output>
-        <span></span>
-        <output class="ns-new"></output>
-      </div>
-      <div class="ns-row" data-key="margin">
-        <span class="ns-tag">Input</span>
-        <span class="ns-label">Margin<small>The margin you want to run at</small></span>
-        <input type="number" data-cur value="35" min="0" step="0.5" max="100" aria-label="Margin">
-        <input type="number" data-inc value="0" step="1" aria-label="Increase Margin by %">
-        <output class="ns-new"></output>
-      </div>
-      <div class="ns-row" data-key="profit">
-        <span class="ns-tag">Input</span>
-        <span class="ns-label">Profit<small>The number you want before tax</small></span>
-        <input type="number" data-cur value="10000" min="0" step="500" aria-label="Profit">
-        <span></span>
-        <output class="ns-new"></output>
-      </div>
-      <div class="ns-totals">
-        <div><span>Revenue increase</span><strong id="nsRevUp"></strong><em id="nsRevUpPct"></em></div>
-        <div><span>Profit increase</span><strong id="nsProfUp"></strong><em id="nsProfUpPct"></em></div>
+
+      <div class="ns-cx__out" aria-live="polite">
+        <p class="ns-cx__lead">To make <b data-o="profit"></b> a month, you need about</p>
+        <p class="ns-cx__big"><span data-o="customers"></span> new patients</p>
+        <p class="ns-cx__week">That's roughly <b data-o="week"></b> a week.</p>
+        <ol class="ns-fun">
+          <li class="ns-fun__bar" style="--w:100%"><b data-o="prospects"></b><span>Prospects<small>people who need to see you</small></span></li>
+          <li class="ns-fun__rate"><span data-o="conv1"></span> become leads</li>
+          <li class="ns-fun__bar" style="--w:80%"><b data-o="leads"></b><span>Leads<small>calls &amp; booking requests</small></span></li>
+          <li class="ns-fun__rate"><span data-o="conv2"></span> become patients</li>
+          <li class="ns-fun__bar ns-fun__bar--end" style="--w:60%"><b data-o="customers"></b><span>New patients</span></li>
+        </ol>
+        <p class="ns-cx__rev">Revenue needed: <b data-o="revenue"></b> <span>at a <span data-o="margin"></span> margin</span></p>
+        <button type="button" class="btn btn--primary js-book ns-cx__cta">Book a 20-minute call</button>
       </div>
     </div>
     <p class="micro">Example numbers from our planning sheet, not a client result. Bring yours to the 20-minute call and we'll fill it in together.</p>
