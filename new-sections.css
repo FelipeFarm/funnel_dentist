@@ -427,3 +427,39 @@
   .ns-bd__dot{top:2.05rem}
   .ns-bd.has-pt .ns-bd__rail{top:calc(2.4rem + var(--ns-pt-h,0px))}
 }
+
+/* ===== "Three things we do": click-through points with photos ===== */
+.ns-df{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center;margin-top:2rem}
+.ns-df__list{display:flex;flex-direction:column}
+.ns-df__item{position:relative;border-top:1px solid color-mix(in srgb,currentColor 14%,transparent);padding:1.1rem 0 1.2rem}
+.ns-df__item:last-child{border-bottom:1px solid color-mix(in srgb,currentColor 14%,transparent)}
+.ns-df__tab{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:1rem;width:100%;cursor:pointer;font-weight:700;font-size:clamp(1.1rem,1.6vw,1.35rem);line-height:1.3;letter-spacing:-.01em;color:inherit;opacity:.5;transition:opacity .3s}
+.ns-df__tab::after{content:"";flex:none;width:.55rem;height:.55rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .3s}
+.ns-df__tab:hover{opacity:.85}
+.ns-df__tab:focus-visible{outline:2px solid var(--ns-green);outline-offset:4px;border-radius:4px}
+.ns-df__item.is-on .ns-df__tab{opacity:1}
+.ns-df__item.is-on .ns-df__tab::after{transform:rotate(45deg);color:var(--ns-green)}
+.ns-df__body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1)}
+.ns-df__body>div{overflow:hidden}
+.ns-df__body p{margin:.7rem 0 0;color:var(--ns-muted);line-height:1.6;max-width:46ch}
+.ns-df.is-ready .ns-df__item:not(.is-on) .ns-df__body{grid-template-rows:0fr}
+.ns-df.is-ready .ns-df__item:not(.is-on) .ns-df__body p{opacity:0}
+.ns-df__body p{transition:opacity .4s .1s}
+/* timer line on the open point */
+.ns-df__bar{position:absolute;left:0;right:0;top:-1px;height:2px;pointer-events:none}
+.ns-df__bar i{display:block;height:100%;width:0;background:var(--ns-green)}
+.ns-df__item.is-on .ns-df__bar i{width:100%}
+.ns-df__item.is-timing .ns-df__bar i{width:0;animation:ns-df-fill linear forwards}
+.ns-df.is-paused .ns-df__bar i{animation-play-state:paused}
+@keyframes ns-df-fill{to{width:100%}}
+/* photos crossfade */
+.ns-df__media{position:relative;aspect-ratio:3/2;border-radius:20px;overflow:hidden;background:color-mix(in srgb,currentColor 6%,transparent)}
+.ns-df__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .6s ease,transform 1.2s ease}
+.ns-df__media img.is-on{opacity:1;transform:none}
+.ns-df__media img:first-child{opacity:1}
+.ns-df.is-ready .ns-df__media img:not(.is-on){opacity:0}
+@media (max-width:860px){
+  .ns-df{grid-template-columns:1fr}
+  .ns-df__media{order:-1;aspect-ratio:16/10}
+}
+@media (prefers-reduced-motion:reduce){.ns-df__body,.ns-df__body p,.ns-df__media img,.ns-df__tab{transition:none}}

@@ -203,3 +203,66 @@
   window.addEventListener("resize", ask);
   update();
 })();
+
+/* "Three things we do": click a point to show its text and photo.
+   Rotates on its own every few seconds until someone clicks, hovers or focuses it.
+   Without JS all three texts show, with the first photo. */
+(function () {
+  var box = document.querySelector(".ns-df");
+  if (!box) return;
+  var items = [].slice.call(box.querySelectorAll(".ns-df__item"));
+  var tabs = items.map(function (it) { return it.querySelector(".ns-df__tab"); });
+  var imgs = [].slice.call(box.querySelectorAll(".ns-df__media img"));
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var delay = +box.dataset.autoplay || 0, cur = 0, timer = null, stopped = still || !delay;
+
+  function show(i, focus) {
+    cur = (i + items.length) % items.length;
+    items.forEach(function (it, j) {
+      var on = j === cur;
+      it.classList.toggle("is-on", on);
+      tabs[j].setAttribute("aria-selected", on ? "true" : "false");
+      tabs[j].tabIndex = on ? 0 : -1;
+    });
+    imgs.forEach(function (im, j) { im.classList.toggle("is-on", j === cur); });
+    if (focus) tabs[cur].focus();
+    restart();
+  }
+  function restart() {
+    clearTimeout(timer);
+    var bar = items[cur].querySelector(".ns-df__bar i");
+    items.forEach(function (it) { it.classList.remove("is-timing"); });
+    if (stopped) return;
+    void bar.offsetWidth; // restart the CSS fill
+    items[cur].classList.add("is-timing");
+    bar.style.animationDuration = delay + "ms";
+    timer = setTimeout(function () { if (!stopped) show(cur + 1); }, delay);
+  }
+  function stop() { stopped = true; box.classList.add("is-stopped"); clearTimeout(timer); items.forEach(function (it) { it.classList.remove("is-timing"); }); }
+
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { stop(); show(i); });
+    t.addEventListener("keydown", function (e) {
+      var k = e.key;
+      if (k === "ArrowDown" || k === "ArrowRight") { e.preventDefault(); stop(); show(cur + 1, true); }
+      else if (k === "ArrowUp" || k === "ArrowLeft") { e.preventDefault(); stop(); show(cur - 1, true); }
+      else if (k === "Home") { e.preventDefault(); stop(); show(0, true); }
+      else if (k === "End") { e.preventDefault(); stop(); show(items.length - 1, true); }
+    });
+  });
+  box.addEventListener("mouseenter", function () { if (!stopped) { clearTimeout(timer); box.classList.add("is-paused"); } });
+  box.addEventListener("mouseleave", function () { if (!stopped) { box.classList.remove("is-paused"); restart(); } });
+  box.addEventListener("focusin", stop);
+
+  // Only start rotating once the section is on screen.
+  box.classList.add("is-ready");
+  show(0);
+  clearTimeout(timer);
+  items.forEach(function (it) { it.classList.remove("is-timing"); });
+  if (!stopped && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { io.disconnect(); restart(); }
+    }, { threshold: 0.4 });
+    io.observe(box);
+  } else if (!stopped) restart();
+})();
