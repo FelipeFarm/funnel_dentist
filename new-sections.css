@@ -273,3 +273,33 @@
 .ns-calc input[type=range]{color:inherit}
 .ns--dark .ns-calc input[type=range],.ns--dark .ns-calc input[type=range]:focus{background:linear-gradient(90deg,var(--ns-green) var(--p,50%),rgba(255,255,255,.18) var(--p,50%))}
 .ns-sl--sm .ns-sl__top{align-items:center}
+
+/* ===== Calculator v3: 5 visible inputs, right side split into cards ===== */
+.ns-cx__in{gap:1.35rem}
+.ns-cx__in .ns-sl+.ns-sl{padding-top:1.35rem;border-top:1px solid var(--ns-line)}
+.ns-sl__n{display:inline-grid;place-items:center;width:1.45rem;height:1.45rem;margin-right:.55rem;border-radius:50%;background:var(--ns-green);color:#fff;font-style:normal;font-size:.75rem;font-weight:700;vertical-align:.1em}
+.ns--dark .ns-sl__n{color:#0e1f17}
+.ns-sl__top label small{margin-left:2rem}
+.ns-sl__top{align-items:center}
+.ns-calc .ns-sl__val input{width:5.2ch}
+.ns-calc .ns-sl__val:has(input[inputmode=decimal]) input{width:3.2ch}
+.ns-cx__foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:auto;padding-top:1rem;border-top:1px dashed var(--ns-line)}
+.ns-cx__foot .ns-more__note{margin:0}
+
+.ns-cx__out{gap:1rem}
+.ns-cx__card{background:color-mix(in srgb,#fff 70%,transparent);border:1px solid var(--ns-line);border-radius:14px;padding:1.2rem 1.3rem}
+.ns--dark .ns-cx__card{background:rgba(255,255,255,.04)}
+.ns-cx__card--hero{border-left:4px solid var(--ns-green)}
+.ns-cx__k{margin:0 0 .7rem;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ns-muted)}
+.ns-cx__card--hero .ns-cx__week{margin-bottom:0}
+.ns-cx__stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.ns-cx__stat{background:color-mix(in srgb,#fff 70%,transparent);border:1px solid var(--ns-line);border-radius:14px;padding:1rem 1.2rem;display:flex;flex-direction:column;gap:.25rem}
+.ns--dark .ns-cx__stat{background:rgba(255,255,255,.04)}
+.ns-cx__stat>span{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ns-muted)}
+.ns-cx__stat b{font-size:1.4rem;font-variant-numeric:tabular-nums}
+.ns-cx__cta{margin-top:auto}
+@media (max-width:420px){.ns-cx__stats{grid-template-columns:1fr}.ns-sl__top label small{margin-left:0}}
+.ns-cx__out{justify-content:center}
+.ns-cx__cta{margin-top:.2rem}
+@media (max-width:420px){.ns-cx__stats{grid-template-columns:1fr 1fr;gap:.6rem}.ns-cx__stat{padding:.85rem .9rem}.ns-cx__stat b{font-size:1.2rem}.ns-cx__stat>span{font-size:.64rem}}
+@media (max-width:340px){.ns-cx__stats{grid-template-columns:1fr}}
