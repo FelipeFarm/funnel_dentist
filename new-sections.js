@@ -97,3 +97,109 @@
   box.style.setProperty("--ns-dur", (row.children.length * 3.5) + "s");
   box.classList.add("is-running");
 })();
+
+/* How we build it: scroll timeline.
+   Adds a rail with a fill line and one dot per stage, lights dots as you reach them,
+   and slides each stage's text and steps in. Decorative only: without JS the section reads as before. */
+(function () {
+  var root = document.querySelector("#install .ns-bd");
+  if (!root) return;
+  var stages = [].slice.call(root.querySelectorAll(".ns-bd__stage"));
+  var rail = document.createElement("div");
+  rail.className = "ns-bd__rail"; rail.setAttribute("aria-hidden", "true");
+  rail.innerHTML = '<span class="ns-bd__fill"></span>';
+  root.appendChild(rail);
+  var fill = rail.firstChild;
+  var dots = stages.map(function (s, i) {
+    var d = document.createElement("span");
+    d.className = "ns-bd__dot" + (i === stages.length - 1 ? " ns-bd__dot--end" : "");
+    d.setAttribute("aria-hidden", "true");
+    s.insertBefore(d, s.firstChild);
+    s.querySelectorAll(".ns-bd__head, .ns-bd__steps > li").forEach(function (el, j) { el.style.setProperty("--i", j); });
+    return d;
+  });
+  root.classList.add("is-tl");
+
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!still && "IntersectionObserver" in window) {
+    root.classList.add("is-anim");
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -15% 0px" });
+    stages.forEach(function (s) { io.observe(s); });
+  }
+
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var vh = window.innerHeight, mark = vh * 0.6;
+    var r = root.getBoundingClientRect(), rr = rail.getBoundingClientRect();
+    var p = Math.max(0, Math.min(1, (mark - rr.top) / rr.height));
+    fill.style.height = (p * 100) + "%";
+    dots.forEach(function (d, i) {
+      var on = d.getBoundingClientRect().top + 9 <= mark;
+      d.classList.toggle("is-on", on);
+      stages[i].classList.toggle("is-reached", on);
+    });
+  }
+  function ask() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener("scroll", ask, { passive: true });
+  window.addEventListener("resize", ask);
+  update();
+})();
+
+/* How we build it: pinned progress tracker + steps that tick off as you scroll.
+   Built from the stages already on the page, so copy changes in the HTML carry through. */
+(function () {
+  var root = document.querySelector("#install .ns-bd");
+  if (!root) return;
+  var stages = [].slice.call(root.querySelectorAll(".ns-bd__stage"));
+  var steps = [].slice.call(root.querySelectorAll(".ns-bd__steps > li"));
+  if (!stages.length || !steps.length) return;
+  var info = stages.map(function (s) {
+    return { name: s.querySelector("h3").textContent.trim(), when: (s.querySelector(".ns-bd__when") || {}).textContent || "", steps: [].slice.call(s.querySelectorAll(".ns-bd__steps > li")) };
+  });
+
+  var pt = document.createElement("div");
+  pt.className = "ns-pt"; pt.setAttribute("aria-hidden", "true");
+  pt.innerHTML =
+    '<div class="ns-pt__top"><span class="ns-pt__status"><i class="ns-pt__live"></i><b class="ns-pt__stage"></b><span class="ns-pt__when"></span></span>' +
+    '<span class="ns-pt__count">Step <b class="ns-pt__n">1</b> of ' + steps.length + '<span class="ns-pt__pct"></span></span></div>' +
+    '<div class="ns-pt__bar">' + info.map(function (s, i) {
+      return '<div class="ns-pt__seg' + (i === info.length - 1 ? " ns-pt__seg--end" : "") + '"><span class="ns-pt__track"><span class="ns-pt__fill"></span></span><span class="ns-pt__lbl">' + s.name + '</span></div>';
+    }).join("") + '</div>';
+  root.insertBefore(pt, root.firstChild);
+  root.classList.add("has-pt");
+  var segs = [].slice.call(pt.querySelectorAll(".ns-pt__seg"));
+  var nav = document.querySelector(".nav");
+
+  var ticking = false;
+  function update() {
+    ticking = false;
+    if (nav) root.style.setProperty("--ns-navh", nav.offsetHeight + "px");
+    root.style.setProperty("--ns-pt-h", (pt.offsetHeight + parseFloat(getComputedStyle(pt).marginBottom)) + "px");
+    var mark = window.innerHeight * 0.6, done = 0, cur = 0;
+    steps.forEach(function (li) {
+      var d = li.getBoundingClientRect().top + 14 <= mark;
+      li.classList.toggle("is-done", d);
+      if (d) done++;
+    });
+    info.forEach(function (s, i) {
+      var n = s.steps.filter(function (li) { return li.classList.contains("is-done"); }).length;
+      segs[i].querySelector(".ns-pt__fill").style.width = (n / s.steps.length * 100) + "%";
+      segs[i].classList.toggle("is-full", n === s.steps.length);
+      if (n > 0) cur = i;
+    });
+    segs.forEach(function (sg, i) { sg.classList.toggle("is-cur", i === cur && done < steps.length); });
+    stages.forEach(function (st, i) { st.classList.toggle("is-current", i === cur && done > 0); });
+    pt.querySelector(".ns-pt__stage").textContent = info[cur].name;
+    pt.querySelector(".ns-pt__when").textContent = info[cur].when;
+    pt.querySelector(".ns-pt__n").textContent = Math.max(1, done);
+    pt.querySelector(".ns-pt__pct").textContent = Math.round(done / steps.length * 100) + "%";
+    pt.classList.toggle("is-complete", done === steps.length);
+  }
+  function ask() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener("scroll", ask, { passive: true });
+  window.addEventListener("resize", ask);
+  update();
+})();

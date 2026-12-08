@@ -303,3 +303,127 @@
 .ns-cx__cta{margin-top:.2rem}
 @media (max-width:420px){.ns-cx__stats{grid-template-columns:1fr 1fr;gap:.6rem}.ns-cx__stat{padding:.85rem .9rem}.ns-cx__stat b{font-size:1.2rem}.ns-cx__stat>span{font-size:.64rem}}
 @media (max-width:340px){.ns-cx__stats{grid-template-columns:1fr}}
+
+/* ===== How we build it: editorial list (replaces the card timeline) ===== */
+.ns-bd{margin-top:2.5rem;border-bottom:1px solid var(--ns-line)}
+.ns-bd__stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:3rem;padding:2.4rem 0;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.ns-bd__when{margin:0 0 .5rem;font-size:.85rem;color:var(--ns-green);font-weight:600}
+.ns-bd__head h3{margin:0 0 .6rem;font-size:clamp(1.9rem,3.2vw,2.6rem);line-height:1;letter-spacing:-.02em}
+.ns-bd__head>p:last-child{margin:0;max-width:30ch;color:var(--ns-muted);line-height:1.55}
+.ns-bd__steps{list-style:none;margin:0;padding:0}
+.ns-bd__steps>li{display:grid;grid-template-columns:2.2rem 1fr;gap:.4rem;padding:1.05rem 0;border-top:1px solid var(--ns-line)}
+.ns-bd__steps>li:first-child{border-top:0;padding-top:.2rem}
+.ns-bd__n{font-size:.95rem;font-weight:600;color:var(--ns-muted);font-variant-numeric:tabular-nums;line-height:1.5}
+.ns-bd__steps h4{margin:0 0 .25rem;font-size:1.05rem;font-weight:600;line-height:1.4}
+.ns-bd__steps p{margin:0;color:var(--ns-muted);line-height:1.55;max-width:58ch}
+.ns-bd__rule{margin-top:1rem!important;padding-left:1rem;border-left:3px solid var(--ns-gold);color:inherit!important}
+.ns-bd__out{margin:1.2rem 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ns-line)}
+.ns-bd__out>div{padding:.9rem 1rem 0 0}
+.ns-bd__out>div+div{padding-left:1rem;border-left:1px solid var(--ns-line)}
+.ns-bd__out dt{font-weight:700;margin-bottom:.2rem}
+.ns-bd__out dd{margin:0;font-size:.9rem;color:var(--ns-muted);line-height:1.5}
+
+/* partnership block, plainer to match */
+#install .ns-partner{background:none;border:0;border-radius:0;padding:2.4rem 0 0;margin-top:0;gap:3rem}
+#install .ns-partner__intro{background:none;padding:0}
+#install .ns-partner__intro h3{font-size:1.4rem;margin:0 0 .4rem}
+#install .ns-partner__tag{color:var(--ns-green);text-transform:none;letter-spacing:0;font-size:.95rem}
+
+@media (max-width:860px){
+  .ns-bd__stage{grid-template-columns:1fr;gap:1.4rem;padding:2rem 0}
+  .ns-bd__head>p:last-child{max-width:none}
+}
+@media (max-width:560px){
+  .ns-bd__out{grid-template-columns:1fr}
+  .ns-bd__out>div,.ns-bd__out>div+div{padding:.8rem 0 .2rem;border-left:0}
+  .ns-bd__out>div+div{border-top:1px solid var(--ns-line)}
+}
+
+/* ===== How we build it: scroll timeline ===== */
+.ns-bd.is-tl{position:relative;padding-left:3.6rem;border-bottom:0}
+.ns-bd__rail{position:absolute;left:1rem;top:2.95rem;bottom:2.4rem;width:2px;background:color-mix(in srgb,currentColor 14%,transparent);border-radius:2px}
+.ns-bd__fill{position:absolute;left:0;top:0;width:100%;height:0;background:var(--ns-green);border-radius:2px;transition:height .15s linear}
+.ns-bd__dot{position:absolute;left:calc(-3.6rem + 1rem + 1px);top:2.6rem;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#cdd3cd;z-index:1;transition:background .35s,box-shadow .35s,transform .35s}
+.ns--dark .ns-bd__dot{background:#2c4438}
+.ns-bd__dot.is-on{background:var(--ns-green);box-shadow:0 0 0 6px color-mix(in srgb,var(--ns-green) 20%,transparent);transform:scale(1.1)}
+.ns-bd__dot--end.is-on{background:var(--ns-gold);box-shadow:0 0 0 6px color-mix(in srgb,var(--ns-gold) 28%,transparent)}
+.ns-bd__stage{position:relative}
+.ns-bd.is-tl .ns-bd__stage{border-top-color:var(--ns-line)}
+.ns-bd__stage .ns-bd__when{transition:color .35s}
+.ns-bd.is-tl .ns-bd__stage:not(.is-reached) .ns-bd__when{color:var(--ns-muted)}
+.ns-bd__stage.is-reached .ns-bd__n{color:var(--ns-green)}
+.ns-bd__n{transition:color .35s}
+
+/* entrance */
+.ns-bd.is-anim .ns-bd__head,.ns-bd.is-anim .ns-bd__steps>li{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 90ms)}
+.ns-bd.is-anim .ns-bd__steps>li{transition-delay:calc(120ms + var(--i,0) * 90ms)}
+.ns-bd.is-anim .is-in .ns-bd__head,.ns-bd.is-anim .is-in .ns-bd__steps>li{opacity:1;transform:none}
+.ns-bd.is-anim .ns-bd__dot{transform:scale(.4)}
+.ns-bd.is-anim .is-in .ns-bd__dot{transform:none}
+.ns-bd.is-anim .is-in .ns-bd__dot.is-on{transform:scale(1.1)}
+
+@media (max-width:860px){
+  .ns-bd.is-tl{padding-left:2.4rem}
+  .ns-bd__rail{left:.55rem;top:2.35rem}
+  .ns-bd__dot{left:calc(-2.4rem + .55rem + 1px);top:2rem;width:16px;height:16px;margin-left:-8px}
+}
+@media (prefers-reduced-motion:reduce){.ns-bd__fill,.ns-bd__dot,.ns-bd__when,.ns-bd__n{transition:none}}
+
+/* ===== How we build it: progress tracker + ticking steps ===== */
+.ns-pt{position:sticky;top:calc(var(--ns-navh,72px) + 12px);z-index:5;margin:0 0 1.2rem;padding:.9rem 1.1rem .8rem;background:#fff;color:#111;border:1px solid rgba(0,0,0,.08);border-radius:14px;box-shadow:0 10px 30px -12px rgba(0,0,0,.18)}
+.ns--dark .ns-pt{background:#13281e;color:#eef3ef;border-color:rgba(255,255,255,.08);box-shadow:0 10px 30px -12px rgba(0,0,0,.6)}
+.ns-pt__top{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.7rem;font-size:.9rem}
+.ns-pt__status{display:flex;align-items:center;gap:.5rem;min-width:0}
+.ns-pt__status b{font-size:1rem}
+.ns-pt__when{color:var(--ns-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ns-pt__live{width:8px;height:8px;border-radius:50%;background:var(--ns-green);flex:none;animation:ns-live 1.6s ease-in-out infinite}
+@keyframes ns-live{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ns-green) 50%,transparent)}50%{box-shadow:0 0 0 6px transparent}}
+.ns-pt.is-complete .ns-pt__live{background:var(--ns-gold);animation:none}
+.ns-pt__count{white-space:nowrap;color:var(--ns-muted)}
+.ns-pt__count b{color:inherit;color:var(--ns-green);font-variant-numeric:tabular-nums}
+.ns-pt__pct{margin-left:.6rem;padding:.12rem .45rem;border-radius:6px;background:color-mix(in srgb,var(--ns-green) 12%,transparent);color:var(--ns-green);font-weight:700;font-size:.78rem;font-variant-numeric:tabular-nums}
+.ns-pt__bar{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem}
+.ns-pt__track{display:block;height:6px;border-radius:99px;background:color-mix(in srgb,currentColor 10%,transparent);overflow:hidden}
+.ns-pt__fill{display:block;height:100%;width:0;background:var(--ns-green);border-radius:99px;transition:width .4s cubic-bezier(.2,.7,.2,1)}
+.ns-pt__seg--end .ns-pt__fill{background:var(--ns-gold)}
+.ns-pt__lbl{display:block;margin-top:.35rem;font-size:.72rem;font-weight:600;color:var(--ns-muted);transition:color .3s}
+.ns-pt__seg.is-cur .ns-pt__lbl,.ns-pt__seg.is-full .ns-pt__lbl{color:inherit}
+.ns-pt__seg.is-cur .ns-pt__lbl::after{content:" ←";color:var(--ns-green)}
+
+/* rail starts below the tracker */
+.ns-bd.has-pt .ns-bd__rail{top:calc(2.95rem + var(--ns-pt-h,0px))}
+
+/* step numbers become progress circles */
+.ns-bd__steps>li{grid-template-columns:2.6rem 1fr}
+.ns-bd__n{display:grid;place-items:center;width:1.75rem;height:1.75rem;border-radius:50%;border:1.5px solid color-mix(in srgb,currentColor 25%,transparent);font-size:.8rem;line-height:1;transition:background .35s,border-color .35s,color .35s,transform .35s}
+.ns-bd__steps>li.is-done .ns-bd__n{background:var(--ns-green);border-color:var(--ns-green);color:#fff;transform:scale(1.05)}
+.ns--dark .ns-bd__steps>li.is-done .ns-bd__n{color:#0e1f17}
+.ns-bd__steps h4{transition:color .35s}
+
+@media (max-width:640px){
+  .ns-pt{padding:.75rem .85rem .7rem;top:calc(var(--ns-navh,64px) + 8px)}
+  .ns-pt__top{font-size:.8rem;margin-bottom:.55rem}
+  .ns-pt__when{display:none}
+  .ns-pt__lbl{font-size:.66rem}
+  .ns-pt__seg.is-cur .ns-pt__lbl::after{content:""}
+  .ns-pt__seg.is-cur .ns-pt__lbl{color:var(--ns-green)}
+}
+@media (prefers-reduced-motion:reduce){.ns-pt__live{animation:none}.ns-pt__fill,.ns-bd__n{transition:none}}
+
+/* ===== How we build it: each stage as its own part ===== */
+.ns-bd{counter-reset:ns-stage}
+.ns-bd__stage{counter-increment:ns-stage}
+.ns-bd__head::before{content:"Part " counter(ns-stage) " of 4";display:block;margin-bottom:.9rem;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ns-muted)}
+.ns-bd .ns-bd__stage{margin-bottom:1.25rem;padding:2.2rem 2.4rem;border:1px solid var(--ns-line);border-radius:18px;background:color-mix(in srgb,currentColor 3%,transparent);transition:border-color .4s,background .4s,box-shadow .4s}
+.ns-bd .ns-bd__stage:last-child{margin-bottom:0}
+.ns-bd.is-tl .ns-bd__stage{border-top-color:var(--ns-line)}
+.ns-bd .ns-bd__stage.is-current{border-color:color-mix(in srgb,var(--ns-green) 45%,transparent);background:color-mix(in srgb,var(--ns-green) 5%,transparent);box-shadow:0 14px 34px -22px color-mix(in srgb,var(--ns-green) 70%,transparent)}
+.ns-bd .ns-bd__stage:last-child.is-current{border-color:color-mix(in srgb,var(--ns-gold) 60%,transparent);background:color-mix(in srgb,var(--ns-gold) 6%,transparent)}
+.ns-bd__dot{top:2.85rem}
+.ns-bd.has-pt .ns-bd__rail{top:calc(3.2rem + var(--ns-pt-h,0px));bottom:3rem}
+#install .ns-partner{padding-top:2.6rem}
+@media (max-width:860px){
+  .ns-bd .ns-bd__stage{padding:1.5rem 1.25rem}
+  .ns-bd__dot{top:2.05rem}
+  .ns-bd.has-pt .ns-bd__rail{top:calc(2.4rem + var(--ns-pt-h,0px))}
+}
